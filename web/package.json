@@ -1,0 +1,15 @@
+{
+  "name": "ragapp",
+  "version": "1.0.0",
+  "description": "RAG Application Using SAP AI Core Services",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node node_modules/@sap/approuter/approuter.js"
+  },
+  "author": "Aman Birjpuriya",
+  "license": "ISC",
+  "dependencies": {
+    "@sap/approuter": "^21.3.0"
+  }
+}

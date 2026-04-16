@@ -1,0 +1,27 @@
+---
+applications:
+- name: myapp
+  random-route: true
+  path: ./
+  memory: 128M
+  buildpacks: 
+  - python_buildpack
+  command: python src/server.py
+  services:
+  - pyhana_service_rag
+  - pyuaa_service_rag
+- name: web
+  random-route: true
+  path: web
+  memory: 128M
+  env:
+    destinations: >
+      [
+        {
+          "name":"myapp",
+          "url":"https://myapp-resplendent-marmot-ub.cfapps.eu10-004.hana.ondemand.com/",
+          "forwardAuthToken": true
+        }
+      ]
+  services:
+  - pyuaa_service_rag
